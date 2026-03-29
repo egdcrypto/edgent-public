@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edgent LLC</title>
+  <style>
+    :root {
+      --navy: #1a2332;
+      --dark: #0f1923;
+      --accent: #c5a44e;
+      --accent-light: #d4b96a;
+      --text: #e8e6e3;
+      --text-muted: #9ca3af;
+      --surface: #1e2d3d;
+      --surface-hover: #243447;
+      --border: #2a3a4a;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .header {
+      background: var(--navy);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--white);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.3rem 0.8rem;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Navigation */
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem 0;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover {
+      color: var(--white);
+      border-color: var(--accent);
+    }
+
+    .nav-btn.active {
+      background: var(--accent);
+      color: var(--dark);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Content */
+    .content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 2rem 6rem;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Typography */
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-top: 3rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent-light);
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    .lead {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 2rem;
+    }
+
+    /* Dividers */
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--surface);
+      color: var(--accent-light);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    td {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(30, 45, 61, 0.4);
+    }
+
+    /* Lists */
+    ul, ol {
+      margin: 1rem 0 1.5rem 1.5rem;
+      color: var(--text);
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    li strong {
+      color: var(--white);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .stat-card .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-card .value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    /* Highlight box */
+    .highlight {
+      background: rgba(197, 164, 78, 0.08);
+      border: 1px solid rgba(197, 164, 78, 0.25);
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .highlight strong {
+      color: var(--accent-light);
+    }
+
+    /* Code/mono */
+    .mono {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 0.85rem;
+      background: var(--surface);
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+    }
+
+    /* Flowchart */
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0;
+      font-size: 0.9rem;
+    }
+
+    .flow-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .flow-arrow {
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--navy);
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer strong {
+      color: var(--white);
+    }
+
+    .footer .badges {
+      margin-top: 0.75rem;
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .footer .badge-sm {
+      font-size: 0.65rem;
+      padding: 0.2rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      h1 { font-size: 1.6rem; }
+      h2 { font-size: 1.25rem; }
+      .header-inner { flex-direction: column; gap: 0.75rem; }
+      .nav { justify-content: center; }
+      .card-grid { grid-template-columns: 1fr; }
+      table { font-size: 0.8rem; }
+      td, th { padding: 0.5rem; }
+    }
+
+    @media print {
+      .header, .nav, .footer { display: none; }
+      .section { display: block !important; page-break-before: always; }
+      body { background: white; color: #1a1a1a; }
+      h1, h2, h3, h4, td, th, li, p { color: #1a1a1a; }
+      th { background: #f0f0f0; }
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-inner">
+      <div class="logo">EDGENT<span> LLC</span></div>
+      <div class="badge">Service-Disabled Veteran-Owned Small Business</div>
+    </div>
+  </div>
+
+  <div class="nav" id="nav">
+    <button class="nav-btn active" onclick="show('overview')">Overview</button>
+    <button class="nav-btn" onclick="show('services')">Federal IT Services</button>
+    <button class="nav-btn" onclick="show('vforce')">VForce360</button>
+    <button class="nav-btn" onclick="show('teaming')">Teaming Strategy</button>
+    <button class="nav-btn" onclick="show('case-study')">Case Study</button>
+    <button class="nav-btn" onclick="show('contact')">Contact</button>
+  </div>
+
+  <div class="content">
+
+    <!-- OVERVIEW -->
+    <div class="section active" id="overview">
+      <h1>Enterprise IT Architecture Meets Federal Contracting</h1>
+      <p class="subtitle">Distinguished Engineer-caliber technical delivery for the federal government, powered by AI.</p>
+
+      <div class="card-grid">
+        <div class="stat-card">
+          <div class="label">Experience</div>
+          <div class="value">25+ Years</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Enterprise Clients</div>
+          <div class="value">Fortune 500</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">AI/ML Credential</div>
+          <div class="value">UT Austin</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Military Service</div>
+          <div class="value">USMC Veteran</div>
+        </div>
+      </div>
+
+      <h2>The Opportunity</h2>
+      <p class="lead">The federal government spends over $700 billion annually on contracts. Service-Disabled Veteran-Owned Small Businesses receive preferential access through set-asides and sole-source awards up to $5M — yet most SDVOSBs lack the technical depth to compete on complex IT modernization work.</p>
+      <p class="lead">Edgent bridges that gap from two directions:</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>Federal IT Services</h3>
+          <p>An SDVOSB delivering Distinguished Engineer-caliber IT architecture, AI/ML, and platform engineering to federal agencies — directly and through teaming with established primes.</p>
+        </div>
+        <div class="card">
+          <h3>VForce360 Platform</h3>
+          <p>An AI-powered GovCon operating system that automates opportunity discovery, proposal generation, compliance monitoring, and contract management for small businesses.</p>
+        </div>
+      </div>
+
+      <h2>The Flywheel</h2>
+      <div class="flow">
+        <span class="flow-step">Federal IT Services</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-step">Revenue + Past Performance</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-step">Fund VForce360 Development</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-step">SaaS Revenue</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-step">Scale Both</span>
+      </div>
+
+      <h2>Leadership</h2>
+      <div class="card">
+        <h3>Eric G. Diana — Managing Member / Principal Architect</h3>
+        <ul>
+          <li>25+ years enterprise IT architecture (Expedia, GEICO, Wells Fargo, BCBS, Capital Group)</li>
+          <li>Distinguished Engineer / Principal Architect at Fortune 500 companies</li>
+          <li>Post Graduate AI/ML — The University of Texas at Austin (4.17 GPA)</li>
+          <li>USMC veteran — Military Police / K-9 Supervisor, Corporal (E-4)</li>
+          <li>Service-disabled veteran</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Christina G. Diana — Operations & Education</h3>
+        <ul>
+          <li>Master of Education</li>
+          <li>Operations management, instructional design, training development</li>
+          <li>GovCon compliance coordination and certification management</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="section" id="services">
+      <h1>Federal IT Services</h1>
+      <p class="subtitle">Enterprise-grade IT consulting for federal agencies.</p>
+
+      <h2>Core Competencies</h2>
+      <table>
+        <tr><th>Capability</th><th>Federal Application</th></tr>
+        <tr><td><strong>AI/ML & Decision Intelligence</strong></td><td>Anomaly detection, predictive analytics, policy-to-rule automation, decision support</td></tr>
+        <tr><td><strong>Platform Architecture</strong></td><td>Cloud-native modernization, monolith-to-microservices, event-driven systems</td></tr>
+        <tr><td><strong>Data Engineering</strong></td><td>Data mesh, lakehouse, real-time streaming, regulatory data pipelines</td></tr>
+        <tr><td><strong>Cloud (AWS/Azure)</strong></td><td>Infrastructure design, Kubernetes, DevSecOps, CI/CD</td></tr>
+        <tr><td><strong>Observability</strong></td><td>OpenTelemetry, distributed tracing, SLO monitoring, 99.9%+ uptime</td></tr>
+        <tr><td><strong>Workflow Orchestration</strong></td><td>Temporal.io, complex business process automation</td></tr>
+        <tr><td><strong>Training & Education</strong></td><td>Instructional design, technology adoption, team enablement</td></tr>
+      </table>
+
+      <h2>Past Performance</h2>
+      <table>
+        <tr><th>Client</th><th>Role</th><th>Impact</th></tr>
+        <tr><td><strong>Capital Group</strong></td><td>Principal Engineer</td><td>Data engineering and architecture for global investment management</td></tr>
+        <tr><td><strong>Expedia Group</strong></td><td>Principal Architect</td><td>$50M platform — AI/ML policy pipelines, event-sourced architecture, &lt;50ms p99</td></tr>
+        <tr><td><strong>GEICO</strong></td><td>Distinguished Engineer</td><td>Monolith-to-microservices, platform engineering, Temporal, OpenTelemetry</td></tr>
+        <tr><td><strong>Wells Fargo</strong></td><td>Sr. Engineering Manager</td><td>Digital modernization, DDD, Kubernetes, Azure</td></tr>
+        <tr><td><strong>BCBS Arizona</strong></td><td>Principal Cloud Architect</td><td>Healthcare cloud migration, HIPAA, Kubernetes, API security</td></tr>
+        <tr><td><strong>MyCarrier</strong></td><td>Director of Data Engineering</td><td>Multi-tenant data mesh, Snowflake lakehouse</td></tr>
+      </table>
+
+      <h2>NAICS Codes</h2>
+      <table>
+        <tr><th>Code</th><th>Description</th></tr>
+        <tr><td>541512</td><td>Computer Systems Design Services</td></tr>
+        <tr><td>541511</td><td>Custom Computer Programming Services</td></tr>
+        <tr><td>541519</td><td>Other Computer Related Services</td></tr>
+        <tr><td>541513</td><td>Computer Facilities Management Services</td></tr>
+        <tr><td>541611</td><td>Administrative Management Consulting</td></tr>
+        <tr><td>518210</td><td>Data Processing, Hosting, and Related Services</td></tr>
+        <tr><td>541715</td><td>R&D in Engineering and Life Sciences</td></tr>
+      </table>
+
+      <h2>Differentiators</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h4>Service-Disabled Veteran</h4>
+          <p>USMC veteran. Eligible for sole-source awards up to $5M and SDVOSB set-aside contracts.</p>
+        </div>
+        <div class="card">
+          <h4>Distinguished Engineer Caliber</h4>
+          <p>One of three DEs at GEICO. Led $50M+ initiatives at Expedia. This is not a staffing company.</p>
+        </div>
+        <div class="card">
+          <h4>AI/ML + Architecture</h4>
+          <p>Rare combination of deep enterprise architecture with hands-on AI/ML. UT Austin post-grad (4.17 GPA).</p>
+        </div>
+        <div class="card">
+          <h4>Compliance-Ready</h4>
+          <p>Healthcare (HIPAA), financial services, insurance. Built-in audit, traceability, and security patterns.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- VFORCE360 -->
+    <div class="section" id="vforce">
+      <h1>VForce360</h1>
+      <p class="subtitle">AI-Powered GovCon Operating System</p>
+
+      <h2>The Problem</h2>
+      <p class="lead">Small businesses account for 26%+ of federal contract spending — over $178 billion annually. Yet the operational burden of federal contracting is designed for large organizations with dedicated proposal teams and compliance departments.</p>
+
+      <table>
+        <tr><th>Task</th><th>Time Spent</th><th>Pain</th></tr>
+        <tr><td>Searching SAM.gov and agency portals</td><td>5-10 hrs/week</td><td>Manual, repetitive, easy to miss</td></tr>
+        <tr><td>Reading solicitations for relevance</td><td>2-4 hrs each</td><td>Dense documents, buried criteria</td></tr>
+        <tr><td>Tracking deadlines and compliance</td><td>Ongoing</td><td>Missed deadlines kill bids</td></tr>
+        <tr><td>Writing proposals</td><td>20-40 hrs each</td><td>Starting from scratch every time</td></tr>
+        <tr><td>Invoicing through WAWF</td><td>2-4 hrs/month</td><td>Complex government billing</td></tr>
+      </table>
+
+      <h2>The Solution</h2>
+      <p>VForce360 deploys specialized AI agents across the GovCon lifecycle. Each agent is purpose-built, trained on federal procurement data, and designed to reduce hours of work to minutes.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>Opportunity Scout</h3>
+          <p>AI-powered SAM.gov monitoring, match scoring, solicitation briefs, and deadline alerts. Reads 50-page solicitations and generates 500-word summaries.</p>
+          <div class="badge" style="margin-top:0.75rem">In Development</div>
+        </div>
+        <div class="card">
+          <h3>Capability Statement Agent</h3>
+          <p>Generates tailored capability statements per opportunity, mapping your capabilities to solicitation requirements.</p>
+          <div class="badge" style="margin-top:0.75rem">Planned</div>
+        </div>
+        <div class="card">
+          <h3>Proposal Writer</h3>
+          <p>AI-assisted proposal section generation. Parses SOW/PWS to draft technical approach and management sections.</p>
+          <div class="badge" style="margin-top:0.75rem">Planned</div>
+        </div>
+        <div class="card">
+          <h3>Compliance Monitor</h3>
+          <p>Automated tracking of SAM.gov renewal, SDVOSB certification, clearances, insurance, and tax deadlines.</p>
+          <div class="badge" style="margin-top:0.75rem">Planned</div>
+        </div>
+      </div>
+
+      <h2>Market Opportunity</h2>
+      <div class="card-grid">
+        <div class="stat-card">
+          <div class="label">SDVOSBs on SAM.gov</div>
+          <div class="value">33,000+</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Small Businesses on SAM.gov</div>
+          <div class="value">500,000+</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">GovCon Tools Market</div>
+          <div class="value">$2B+</div>
+        </div>
+      </div>
+
+      <h2>Business Model</h2>
+      <table>
+        <tr><th>Tier</th><th>Price</th><th>Features</th></tr>
+        <tr><td><strong>Scout</strong></td><td>$99/mo</td><td>Opportunity monitoring, AI briefs, email alerts, basic pipeline</td></tr>
+        <tr><td><strong>Pro</strong></td><td>$299/mo</td><td>Full pipeline, proposal assistance, compliance tracking, SMS alerts</td></tr>
+        <tr><td><strong>Enterprise</strong></td><td>$999/mo</td><td>Multi-user, API access, custom integrations, dedicated support</td></tr>
+      </table>
+
+      <h2>Why Now</h2>
+      <div class="highlight">
+        <ul>
+          <li><strong>AI inflection point</strong> — LLMs can now read and understand complex government solicitations. This was not possible 2 years ago.</li>
+          <li><strong>SDVOSB market growth</strong> — Federal small business spending goals are increasing, and agencies are under pressure to meet targets.</li>
+          <li><strong>No AI-native competitor</strong> — The GovCon tools market is dominated by legacy search/database products.</li>
+          <li><strong>Founder-market fit</strong> — Built by someone who needs the product, understands the technology, and operates in the market.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TEAMING -->
+    <div class="section" id="teaming">
+      <h1>Teaming Strategy</h1>
+      <p class="subtitle">How Edgent partners with established primes to deliver federal programs.</p>
+
+      <h2>Why Primes Team with Edgent</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Technical Depth</h3>
+          <p>Distinguished Engineer-caliber architecture — not generic staff augmentation. AI/ML, event-driven systems, platform engineering, data architecture at enterprise scale.</p>
+        </div>
+        <div class="card">
+          <h3>SDVOSB Compliance Value</h3>
+          <p>Subcontracting plan credit toward small business goals (FAR 19.7). Qualified sub for SDVOSB set-aside task orders. Supports JV and mentor-protege structures.</p>
+        </div>
+        <div class="card">
+          <h3>Fortune 500 Pedigree</h3>
+          <p>Expedia, GEICO, Wells Fargo, BCBS, Capital Group. Brings commercial best practices to federal programs. Trained teams and established architecture practices.</p>
+        </div>
+        <div class="card">
+          <h3>Clearance Eligible</h3>
+          <p>Military background plus financial services and insurance experience supports federal clearance eligibility for classified programs.</p>
+        </div>
+      </div>
+
+      <h2>Growth Trajectory</h2>
+      <table>
+        <tr><th>Phase</th><th>Timeline</th><th>Strategy</th></tr>
+        <tr><td><strong>Build</strong></td><td>Year 1-2</td><td>Sub on 3-5 contracts, build federal past performance</td></tr>
+        <tr><td><strong>Compete</strong></td><td>Year 2-3</td><td>Prime small SDVOSB set-asides using earned past performance</td></tr>
+        <tr><td><strong>Scale</strong></td><td>Year 3-5</td><td>Win own contract vehicles (GSA MAS, OASIS+), pursue larger contracts</td></tr>
+      </table>
+
+      <h2>Teaming Models</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Subcontractor (Year 1-3)</h3>
+          <p>Edgent performs technical work under a prime's contract vehicle. The prime manages the government relationship and compliance. Edgent builds past performance and revenue.</p>
+        </div>
+        <div class="card">
+          <h3>Mentor-Protege (Year 1-3)</h3>
+          <p>SBA-approved partnership with a larger firm. The pair forms a Joint Venture using Edgent's SDVOSB status for set-aside eligibility while leveraging the mentor's resources.</p>
+        </div>
+        <div class="card">
+          <h3>Joint Venture (Year 2-4)</h3>
+          <p>Formal JV combining capabilities and past performance for specific opportunities. The JV bids as a single offeror.</p>
+        </div>
+        <div class="card">
+          <h3>Prime with Subs (Year 3-5)</h3>
+          <p>Edgent primes the contract and brings in subcontractors. Higher margins, direct government relationships, full control.</p>
+        </div>
+      </div>
+
+      <h2>Year 1-3 Targets</h2>
+      <table>
+        <tr><th>Metric</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr>
+        <tr><td>Teaming agreements signed</td><td>2-3</td><td>4-6</td><td>5-8</td></tr>
+        <tr><td>Proposals submitted (as sub)</td><td>3-5</td><td>8-12</td><td>10-15</td></tr>
+        <tr><td>Contracts won (as sub)</td><td>1-2</td><td>3-5</td><td>5-8</td></tr>
+        <tr><td>Revenue from sub work</td><td>$100-300K</td><td>$500K-1M</td><td>$1-3M</td></tr>
+        <tr><td>Contracts won (as prime)</td><td>0</td><td>1-2</td><td>3-5</td></tr>
+      </table>
+    </div>
+
+    <!-- CASE STUDY -->
+    <div class="section" id="case-study">
+      <h1>Case Study: NHTSA CAFE Database</h1>
+      <p class="subtitle">How Edgent delivers value on a real federal modernization contract.</p>
+
+      <div class="highlight">
+        <p><strong>The National Highway Traffic Safety Administration</strong> needs to modernize its Corporate Average Fuel Economy Database — the system that tracks whether every vehicle manufacturer in the U.S. meets federal fuel efficiency standards. The current system relies on manual Excel submissions, error-prone workflows, and aging infrastructure.</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="stat-card">
+          <div class="label">NAICS</div>
+          <div class="value">541511</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Set-Aside</div>
+          <div class="value">SDVOSB Eligible</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Platform</div>
+          <div class="value">AWS Cloud</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Security</div>
+          <div class="value">FIPS Moderate</div>
+        </div>
+      </div>
+
+      <h2>What They Need vs. What Edgent Delivers</h2>
+      <table>
+        <tr><th>SOO Requirement</th><th>Edgent Approach</th><th>Source Experience</th></tr>
+        <tr><td><strong>Web-based OEM data portal</strong></td><td>Event-driven ingestion architecture with validation</td><td>MyCarrier, Expedia</td></tr>
+        <tr><td><strong>Automated regulatory workflows</strong></td><td>Temporal.io orchestration, DDD aggregates</td><td>Expedia, GEICO</td></tr>
+        <tr><td><strong>CBI data segregation</strong></td><td>Multi-tenant isolation, RBAC, encrypted storage</td><td>MyCarrier, BCBS</td></tr>
+        <tr><td><strong>BI reporting & public portal</strong></td><td>CQRS read models, Tableau integration</td><td>Expedia, MyCarrier</td></tr>
+        <tr><td><strong>AI/ML anomaly detection</strong></td><td>ML pipelines, LLM document analysis</td><td>Expedia, UT Austin</td></tr>
+        <tr><td><strong>99.9% uptime, CI/CD, ATO</strong></td><td>OpenTelemetry, GitOps, Terraform</td><td>GEICO, Expedia</td></tr>
+      </table>
+
+      <h2>Revenue Potential</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>As Prime Contractor</h3>
+          <table>
+            <tr><td>Annual value</td><td><strong>$2-4M/year</strong></td></tr>
+            <tr><td>5-year ceiling</td><td><strong>$10-20M</strong></td></tr>
+            <tr><td>Team size</td><td>4-8 FTEs</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>As Subcontractor</h3>
+          <table>
+            <tr><td>Annual value</td><td><strong>$600K-2M/year</strong></td></tr>
+            <tr><td>5-year total</td><td><strong>$3-10M</strong></td></tr>
+            <tr><td>Team size</td><td>2-4 FTEs</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <h2>Capability Alignment</h2>
+      <p><strong>13 of 15 SOO deliverables</strong> map to HIGH confidence capability alignment. No security clearance required. Off-site work with occasional DC meetings.</p>
+
+      <div class="highlight">
+        <p><strong>This is one opportunity.</strong> There are thousands posted on SAM.gov every year in Edgent's NAICS codes. The CAFE database modernization illustrates the pattern: the federal government needs modern platform architecture — DDD, event sourcing, CQRS, workflow orchestration, AI/ML — and most small GovCon firms can't deliver it. Edgent can.</p>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="section" id="contact">
+      <h1>Contact</h1>
+      <p class="subtitle">Let's discuss how Edgent can support your mission.</p>
+
+      <div class="card" style="max-width:500px">
+        <h3>Eric G. Diana</h3>
+        <p>Managing Member<br>Edgent Limited Liability Company<br>Bastrop, TX</p>
+        <hr style="margin:1rem 0">
+        <p style="margin:0"><strong>SDVOSB</strong> &middot; Small Business &middot; Veteran-Owned</p>
+      </div>
+
+      <h2>What We're Looking For</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Teaming Partners</h3>
+          <p>Established primes with contract vehicles (OASIS+, GSA MAS, STARS, SEWP) who need SDVOSB subcontractors with deep technical capabilities.</p>
+        </div>
+        <div class="card">
+          <h3>Strategic Advisors</h3>
+          <p>GovCon executives who can provide introductions to program managers and contracting officers at target agencies.</p>
+        </div>
+        <div class="card">
+          <h3>Investment (Future)</h3>
+          <p>Seed capital for VForce360 product development and go-to-market acceleration.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <strong>Edgent Limited Liability Company</strong> &middot; Bastrop, TX
+    <div class="badges">
+      <span class="badge-sm">SDVOSB</span>
+      <span class="badge-sm">Small Business</span>
+      <span class="badge-sm">Veteran-Owned</span>
+      <span class="badge-sm">USMC</span>
+    </div>
+  </div>
+
+  <script>
+    function show(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      event.target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
